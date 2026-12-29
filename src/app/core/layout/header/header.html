@@ -1,25 +1,41 @@
-<header class="navbar shadow-sm">
+<header class="navbar px-4 cabecera-suave">
   <div class="navbar-start gap-4">
-    <img src="logo.avif" alt="Logo" class="h-8">
-    <label class="flex items-center gap-2 bg-base-200 rounded-full px-3 py-1.5 text-sm focus-within:outline-none">
-      <lucide-icon [img]="Search" class="h-4 w-4 opacity-40" />
-      <input type="text" class="bg-transparent focus:outline-none placeholder:text-base-content/40 w-48" placeholder="Buscar..." />
+    <img class="logo-blanco w-40 h-auto" src="logo-blanco.png" alt="Métrica">
+    <img class="logo-verde w-40 h-auto" src="logo-verde.png" alt="Métrica">
+    <label
+      class="flex items-center gap-2 bg-base-200 rounded-full px-3 py-1.5 text-sm focus-within:outline-none"
+    >
+      <lucide-icon [img]="Search" class="h-4 w-4 opacity-70" />
+      <input
+        type="text"
+        class="bg-transparent focus:outline-none placeholder:text-base-content/70 w-48"
+        placeholder="Buscar..."
+      />
     </label>
   </div>
   <div class="navbar-center font-['Barlow']">
-    <ul class="flex gap-5">
-      <li>Inicio</li>
+    <ul class="flex gap-2">
+      <li>
+        <a
+          routerLink="/"
+          routerLinkActive="bg-base-100"
+          [routerLinkActiveOptions]="{ exact: true }"
+          class="btn btn-ghost btn-sm rounded-full font-medium text-base"
+          >Inicio</a
+        >
+      </li>
+      <li><a class="btn btn-ghost btn-sm rounded-full font-medium text-base">Documentos</a></li>
     </ul>
   </div>
   <div class="navbar-end gap-1">
-    <a class="btn btn-ghost btn-sm font-['Barlow'] font-medium">Soporte</a>
-    <button class="btn btn-ghost btn-circle">
+    <a class="btn btn-ghost btn-sm font-['Barlow'] font-medium text-base">Soporte</a>
+    <button class="btn btn-ghost btn-circle" routerLink="/fichaje" routerLinkActive="bg-base-100">
       <lucide-icon [img]="Clock" class="h-5 w-5" />
     </button>
     <button class="btn btn-ghost btn-circle">
       <div class="indicator">
         <lucide-icon [img]="Bell" class="h-5 w-5" />
-        <span class="badge badge-xs badge-primary indicator-item"></span>
+        <span class="badge badge-primary indicator-item size-3 p-0"></span>
       </div>
     </button>
   </div>
