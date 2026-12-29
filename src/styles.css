@@ -3,6 +3,10 @@
   themes: light --default, dark --prefersdark;
 }
 
+* {
+  font-family: 'Barlow';
+}
+
 [data-theme="light"] {
   --color-primary: oklch(60% 0.2 264);
   --color-primary-content: oklch(100% 0 0);

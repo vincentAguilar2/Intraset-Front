@@ -1,8 +1,13 @@
 import { Component } from '@angular/core';
+import { LucideAngularModule, Clock, Bell, Search } from 'lucide-angular';
 
 @Component({
   selector: 'app-header',
-  imports: [],
+  imports: [LucideAngularModule],
   templateUrl: './header.html',
 })
-export class Header {}
+export class Header {
+  readonly Clock = Clock;
+  readonly Bell = Bell;
+  readonly Search = Search;
+}
