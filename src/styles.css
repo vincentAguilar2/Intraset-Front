@@ -1,12 +1,52 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 @plugin "daisyui" {
-  themes: light --default, dark --prefersdark;
+  themes:
+    light --default,
+    dark --prefersdark;
 }
 
 * {
   font-family: 'Barlow';
 }
 
+[data-theme='light'] {
+  --color-primary: oklch(43% 0.09 158);
+  --color-primary-content: oklch(100% 0 0);
+  --color-secondary: oklch(33% 0.025 165);
+  --color-secondary-content: oklch(100% 0 0);
+  --color-accent: oklch(81% 0.11 88);
+  --color-accent-content: oklch(24% 0.04 80);
+  --color-base-100: oklch(100% 0 0);
+  --color-base-200: oklch(97% 0.007 155);
+  --color-base-300: oklch(92% 0.012 155);
+  --color-base-content: oklch(23% 0.02 160);
+}
+
+[data-theme='dark'] {
+  --color-primary: oklch(76% 0.11 158);
+  --color-primary-content: oklch(20% 0.03 160);
+  --color-secondary: oklch(82% 0.02 160);
+  --color-secondary-content: oklch(22% 0.02 160);
+  --color-accent: oklch(82% 0.1 88);
+  --color-accent-content: oklch(24% 0.04 80);
+  --color-base-100: oklch(25% 0.016 160);
+  --color-base-200: oklch(21% 0.016 160);
+  --color-base-300: oklch(18% 0.014 160);
+  --color-base-content: oklch(93% 0.008 155);
+}
+
+/* Logo: verde en claro, blanco en oscuro */
+.logo-blanco {
+  display: none;
+}
+[data-theme='dark'] .logo-verde {
+  display: none;
+}
+[data-theme='dark'] .logo-blanco {
+  display: block;
+}
+
+/*  DEFAULT
 [data-theme="light"] {
   --color-primary: oklch(60% 0.2 264);
   --color-primary-content: oklch(100% 0 0);
@@ -32,3 +72,10 @@
   --color-base-300: oklch(12% 0.02 265);
   --color-base-content: oklch(98% 0.002 265);
 }
+*/
+
+.logo-verde { display: none; }
+[data-theme="light"] .logo-verde { display: block; }
+[data-theme="light"] .logo-blanco { display: none; }
+[data-theme="light"] .cabecera-suave { background-color: oklch(92% 0.035 158); }
+[data-theme="dark"] .cabecera-suave { background-color: oklch(31% 0.035 158); }
