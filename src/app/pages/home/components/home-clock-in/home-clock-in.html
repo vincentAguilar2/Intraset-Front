@@ -1,0 +1,36 @@
+<section class="card border-base-300 bg-base-300 p-5 border">
+  <div class="grid grid-cols-1 items-center gap-8 lg:grid-cols-[3fr_7fr]">
+    <!-- 30 %: contador -->
+    <div>
+      <h2 class="text-2xl font-bold">Tu jornada</h2>
+      <p class="mt-1 flex items-center gap-2 font-semibold">
+        <span class="h-3 w-3 rounded-full bg-primary"></span>
+        Trabajando
+      </p>
+      <p class="text-6xl font-bold tabular-nums">04:10:02</p>
+      <p class="text-base-content/70">de 08:30:00</p>
+      <a routerLink="/clock-in" class="link link-primary mt-2 inline-block font-semibold">Ir a Fichaje</a>
+    </div>
+
+    <!-- 70 %: barra y botones -->
+    <div class="min-w-0">
+      <div class="relative h-9 overflow-hidden rounded bg-base-300">
+        <div class="absolute inset-y-0 left-[8.33%] w-[34.7%] bg-primary"></div>
+      </div>
+      <div class="mt-1 flex justify-between text-sm text-base-content/70">
+        <span>7:00</span>
+        <span>9:00</span>
+        <span>11:00</span>
+        <span>13:00</span>
+        <span>15:00</span>
+        <span>17:00</span>
+        <span>19:00</span>
+      </div>
+
+      <div class="mt-5 flex flex-wrap gap-3">
+        <button type="button" class="btn btn-accent flex-1">Iniciar pausa</button>
+        <button type="button" class="btn btn-secondary flex-1">Fichar salida</button>
+      </div>
+    </div>
+  </div>
+</section>
