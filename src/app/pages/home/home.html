@@ -1,3 +1,12 @@
-<div>
-  <h2>Hola, David</h2>
+<div class="py-7 px-50 flex flex-col gap-5">
+  <div>
+    <h1 class="text-4xl font-semibold">Hola, Marta</h1>
+    <p class="first-letter:uppercase text-base-content/70">
+      {{ clock.date() }}. En la oficina son las {{ clock.time() }}
+      @if (weather(); as w) {
+        y hay {{ w.temperature }} °C, {{ w.description }}
+      }
+    </p>
+  </div>
+  <app-home-clock-in />
 </div>
