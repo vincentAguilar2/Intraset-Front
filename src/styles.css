@@ -2,47 +2,50 @@
 @plugin "daisyui" {
   themes:
     light --default,
-    dark --prefersdark;
+    night --prefersdark;
 }
 
 * {
-  font-family: 'Barlow';
+  font-family: 'Jost';
 }
 
 [data-theme='light'] {
-  --color-primary: oklch(43% 0.09 158);
+  --color-primary: oklch(47% 0.07 235);
   --color-primary-content: oklch(100% 0 0);
-  --color-secondary: oklch(33% 0.025 165);
+  --color-secondary: oklch(34% 0.03 235);
   --color-secondary-content: oklch(100% 0 0);
   --color-accent: oklch(81% 0.11 88);
   --color-accent-content: oklch(24% 0.04 80);
   --color-base-100: oklch(100% 0 0);
-  --color-base-200: oklch(97% 0.007 155);
-  --color-base-300: oklch(92% 0.012 155);
-  --color-base-content: oklch(23% 0.02 160);
+  --color-base-200: oklch(97% 0.006 235);
+  --color-base-300: oklch(92% 0.012 235);
+  --color-base-content: oklch(22% 0.025 235);
 }
 
-[data-theme='dark'] {
-  --color-primary: oklch(76% 0.11 158);
-  --color-primary-content: oklch(20% 0.03 160);
-  --color-secondary: oklch(82% 0.02 160);
-  --color-secondary-content: oklch(22% 0.02 160);
-  --color-accent: oklch(82% 0.1 88);
-  --color-accent-content: oklch(24% 0.04 80);
-  --color-base-100: oklch(25% 0.016 160);
-  --color-base-200: oklch(21% 0.016 160);
-  --color-base-300: oklch(18% 0.014 160);
-  --color-base-content: oklch(93% 0.008 155);
+
+[data-theme='night'] {
+  --color-base-100: oklch(25% 0.018 235);
+  --color-base-200: oklch(21% 0.018 235);
+  --color-base-300: oklch(18% 0.016 235);
+  --color-base-content: oklch(93% 0.008 235);
+  --color-primary: oklch(77% 0.075 230);
+  --color-primary-content: oklch(20% 0.03 235);
+  --color-secondary: oklch(82% 0.02 235);
+  --color-secondary-content: oklch(22% 0.02 235);
+  --color-accent: oklch(78% 0.09 88);
+  --color-accent-content: oklch(10% 0 0);
+  --color-neutral: oklch(30% 0 0);
+  --color-neutral-content: oklch(85% 0 0);
 }
 
 /* Logo: black in light theme, white in dark theme */
 .logo-white {
   display: none;
 }
-[data-theme='dark'] .logo-black {
+[data-theme='night'] .logo-black {
   display: none;
 }
-[data-theme='dark'] .logo-white {
+[data-theme='night'] .logo-white {
   display: block;
 }
 
@@ -77,5 +80,5 @@
 .logo-black { display: none; }
 [data-theme="light"] .logo-black { display: block; }
 [data-theme="light"] .logo-white { display: none; }
-[data-theme="light"] .cabecera-suave { background-color: oklch(92% 0.035 158); }
-[data-theme="dark"] .cabecera-suave { background-color: oklch(31% 0.035 158); }
+[data-theme="light"] .cabecera-suave { background-color: oklch(92% 0.022 230); }
+[data-theme="night"] .cabecera-suave { background-color: oklch(31% 0.03 235); }

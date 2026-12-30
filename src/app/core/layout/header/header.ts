@@ -1,14 +1,38 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
-import { LucideAngularModule, Clock, Bell, Search } from 'lucide-angular';
+import {
+  LucideBell,
+  LucideSun,
+  LucideMoon,
+  LucideChevronDown,
+  LucideSearch,
+  LucideFileText,
+  LucideSettings,
+  LucideLogOut,
+} from '@lucide/angular';
 
 @Component({
   selector: 'app-header',
-  imports: [LucideAngularModule, RouterLink, RouterLinkActive],
+  imports: [
+    RouterLink,
+    RouterLinkActive,
+    LucideBell,
+    LucideSun,
+    LucideMoon,
+    LucideChevronDown,
+    LucideSearch,
+    LucideFileText,
+    LucideSettings,
+    LucideLogOut,
+  ],
   templateUrl: './header.html',
 })
 export class Header {
-  readonly Clock = Clock;
-  readonly Bell = Bell;
-  readonly Search = Search;
+  isDark = signal(document.documentElement.dataset['theme'] === 'night');
+
+  toggleTheme() {
+    const next = this.isDark() ? 'light' : 'night';
+    document.documentElement.dataset['theme'] = next;
+    this.isDark.set(next === 'night');
+  }
 }

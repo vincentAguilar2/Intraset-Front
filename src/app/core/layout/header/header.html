@@ -1,42 +1,140 @@
-<header class="navbar px-4 cabecera-suave">
-  <div class="navbar-start gap-4">
-    <img class="logo-white w-40 h-auto" src="white-logo.png" alt="Métrica">
-    <img class="logo-black w-40 h-auto" src="black-logo.png" alt="Métrica">
-    <label
-      class="flex items-center gap-2 bg-base-200 rounded-full px-3 py-1.5 text-sm focus-within:outline-none"
-    >
-      <lucide-icon [img]="Search" class="h-4 w-4 opacity-70" />
+<header class="navbar px-4 cabecera-suave h-18">
+
+  <div class="navbar-start">
+    <a routerLink="/">
+      <img class="logo-white w-50 h-auto" src="white-logo.png" alt="Métrica">
+      <img class="logo-black w-50 h-auto" src="black-logo.png" alt="Métrica">
+    </a>
+  </div>
+
+  <div class="navbar-center font-['Jost']">
+    <ul class="flex items-center gap-1">
+
+      <li>
+        <a routerLink="/" routerLinkActive="bg-base-100" [routerLinkActiveOptions]="{ exact: true }"
+          class="btn btn-ghost btn-sm rounded-full font-medium text-base">Inicio</a>
+      </li>
+
+      <li class="dropdown dropdown-hover">
+        <button tabindex="0" class="btn btn-ghost btn-sm rounded-full font-medium text-base gap-1">
+          Mi trabajo <svg lucideChevronDown class="h-3.5 w-3.5 opacity-60"></svg>
+        </button>
+        <ul tabindex="0" class="dropdown-content menu bg-base-100 rounded-box shadow-lg w-48 p-1 z-50">
+          <li><a routerLink="/fichaje">Fichaje</a></li>
+          <li><a routerLink="/pam">PAM</a></li>
+          <li><a routerLink="/vacaciones">Vacaciones</a></li>
+          <li><a routerLink="/viajes">Viajes y gastos</a></li>
+          <li><a routerLink="/nominas">Nóminas</a></li>
+          <li><a routerLink="/cv">Mi CV</a></li>
+        </ul>
+      </li>
+
+      <li>
+        <a routerLink="/documentos" routerLinkActive="bg-base-100"
+          class="btn btn-ghost btn-sm rounded-full font-medium text-base">Documentos</a>
+      </li>
+
+      <li class="dropdown dropdown-hover">
+        <button tabindex="0" class="btn btn-ghost btn-sm rounded-full font-medium text-base gap-1">
+          Reservas <svg lucideChevronDown class="h-3.5 w-3.5 opacity-60"></svg>
+        </button>
+        <ul tabindex="0" class="dropdown-content menu bg-base-100 rounded-box shadow-lg w-52 p-1 z-50">
+          <li><a routerLink="/salas">Salas de reunión</a></li>
+          <li><a routerLink="/garaje">Plazas de garaje</a></li>
+        </ul>
+      </li>
+
+      <li>
+        <a routerLink="/eventos" routerLinkActive="bg-base-100"
+          class="btn btn-ghost btn-sm rounded-full font-medium text-base">Eventos</a>
+      </li>
+
+      <li class="dropdown dropdown-hover">
+        <button tabindex="0" class="btn btn-ghost btn-sm rounded-full font-medium text-base gap-1">
+          Ocio <svg lucideChevronDown class="h-3.5 w-3.5 opacity-60"></svg>
+        </button>
+        <ul tabindex="0" class="dropdown-content menu bg-base-100 rounded-box shadow-lg w-52 p-1 z-50">
+          <li><a routerLink="/juegos">Juegos diarios</a></li>
+          <li><a routerLink="/ranking">Ranking y premios</a></li>
+          <li><a routerLink="/porra">Porra de fútbol</a></li>
+        </ul>
+      </li>
+
+    </ul>
+  </div>
+
+  <div class="navbar-end gap-1">
+    <label class="group flex items-center rounded-full px-3 py-1.5 cursor-pointer bg-base-200 border border-base-300 hover:border-primary/50 hover:bg-base-300 transition-all duration-300">
+      <svg lucideSearch class="h-4 w-4 opacity-60 shrink-0"></svg>
       <input
         type="text"
-        class="bg-transparent focus:outline-none placeholder:text-base-content/70 w-48"
+        class="bg-transparent focus:outline-none placeholder:text-base-content/50 text-sm w-0 group-hover:w-36 group-hover:ml-2 focus-within:w-36 focus-within:ml-2 transition-all duration-300 overflow-hidden"
         placeholder="Buscar..."
       />
     </label>
-  </div>
-  <div class="navbar-center font-['Barlow']">
-    <ul class="flex gap-2">
-      <li>
-        <a
-          routerLink="/"
-          routerLinkActive="bg-base-100"
-          [routerLinkActiveOptions]="{ exact: true }"
-          class="btn btn-ghost btn-sm rounded-full font-medium text-base"
-          >Inicio</a
-        >
-      </li>
-      <li><a class="btn btn-ghost btn-sm rounded-full font-medium text-base">Documentos</a></li>
-    </ul>
-  </div>
-  <div class="navbar-end gap-1">
-    <a class="btn btn-ghost btn-sm font-['Barlow'] font-medium text-base">Soporte</a>
-    <button class="btn btn-ghost btn-circle" routerLink="/fichaje" routerLinkActive="bg-base-100">
-      <lucide-icon [img]="Clock" class="h-5 w-5" />
-    </button>
-    <button class="btn btn-ghost btn-circle">
-      <div class="indicator">
-        <lucide-icon [img]="Bell" class="h-5 w-5" />
-        <span class="badge badge-primary indicator-item size-3 p-0"></span>
+
+    <div class="dropdown dropdown-end">
+      <button tabindex="0" class="btn btn-ghost btn-circle">
+        <div class="indicator flex items-center justify-center">
+          <svg lucideBell class="h-5 w-5"></svg>
+          <span class="badge badge-primary indicator-item size-3 p-0"></span>
+        </div>
+      </button>
+      <div tabindex="0" class="dropdown-content bg-base-100 rounded-box shadow-lg w-80 mt-1 z-50">
+        <div class="flex items-center justify-between px-4 py-3 border-b border-base-content/10">
+          <span class="font-medium">Notificaciones</span>
+          <button class="text-xs text-primary hover:underline">Marcar todas como leídas</button>
+        </div>
+        <ul class="divide-y divide-base-content/10 max-h-80 overflow-y-auto">
+          <li class="flex gap-3 px-4 py-3 hover:bg-base-200 cursor-pointer">
+            <span class="mt-1 h-2 w-2 rounded-full bg-primary shrink-0"></span>
+            <div>
+              <p class="text-sm font-medium">Tu nómina de diciembre está disponible</p>
+              <p class="text-xs opacity-50 mt-0.5">Hace 10 min</p>
+            </div>
+          </li>
+          <li class="flex gap-3 px-4 py-3 hover:bg-base-200 cursor-pointer">
+            <span class="mt-1 h-2 w-2 rounded-full bg-primary shrink-0"></span>
+            <div>
+              <p class="text-sm font-medium">Solicitud de vacaciones aprobada</p>
+              <p class="text-xs opacity-50 mt-0.5">Hace 1 hora</p>
+            </div>
+          </li>
+          <li class="flex gap-3 px-4 py-3 hover:bg-base-200 cursor-pointer opacity-60">
+            <span class="mt-1 h-2 w-2 rounded-full bg-base-content/30 shrink-0"></span>
+            <div>
+              <p class="text-sm">Reunión de equipo mañana a las 10h</p>
+              <p class="text-xs opacity-50 mt-0.5">Ayer</p>
+            </div>
+          </li>
+        </ul>
+        <div class="px-4 py-2 border-t border-base-content/10">
+          <button class="text-xs text-primary hover:underline w-full text-center">Ver todas</button>
+        </div>
       </div>
-    </button>
+    </div>
+
+    <div class="dropdown dropdown-end">
+      <button tabindex="0" class="btn btn-ghost btn-circle">
+        <div class="avatar">
+          <div class="w-8 rounded-full">
+            <img src="https://img.daisyui.com/images/stock/photo-1534528741775-53994a69daeb.webp" alt="Perfil" />
+          </div>
+        </div>
+      </button>
+      <ul tabindex="0" class="dropdown-content menu bg-base-100 rounded-box shadow-lg w-44 p-1 mt-1 z-50">
+        <li class="menu-title text-xs opacity-50">David</li>
+        <li><a><svg lucideFileText class="h-4 w-4"></svg>Mi CV</a></li>
+        <li><a><svg lucideSettings class="h-4 w-4"></svg>Ajustes</a></li>
+        <li><button (click)="toggleTheme()">
+          @if (isDark()) { <svg lucideSun class="h-4 w-4"></svg> } @else { <svg lucideMoon class="h-4 w-4"></svg> }
+          {{ isDark() ? 'Tema claro' : 'Tema oscuro' }}
+        </button></li>
+        <li class="mt-1 border-t border-base-content/10 pt-1">
+          <a class="text-error"><svg lucideLogOut class="h-4 w-4"></svg>Cerrar sesión</a>
+        </li>
+      </ul>
+    </div>
   </div>
+
 </header>
