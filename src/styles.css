@@ -35,14 +35,14 @@
   --color-base-content: oklch(93% 0.008 155);
 }
 
-/* Logo: verde en claro, blanco en oscuro */
-.logo-blanco {
+/* Logo: black in light theme, white in dark theme */
+.logo-white {
   display: none;
 }
-[data-theme='dark'] .logo-verde {
+[data-theme='dark'] .logo-black {
   display: none;
 }
-[data-theme='dark'] .logo-blanco {
+[data-theme='dark'] .logo-white {
   display: block;
 }
 
@@ -74,8 +74,8 @@
 }
 */
 
-.logo-verde { display: none; }
-[data-theme="light"] .logo-verde { display: block; }
-[data-theme="light"] .logo-blanco { display: none; }
+.logo-black { display: none; }
+[data-theme="light"] .logo-black { display: block; }
+[data-theme="light"] .logo-white { display: none; }
 [data-theme="light"] .cabecera-suave { background-color: oklch(92% 0.035 158); }
 [data-theme="dark"] .cabecera-suave { background-color: oklch(31% 0.035 158); }
